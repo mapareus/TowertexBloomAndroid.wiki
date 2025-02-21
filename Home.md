@@ -15,6 +15,7 @@ Welcome to the TowertexBloomAndroid wiki!
 3. I have interpreted the requirement 2 in a way that the form definition can have either style defined once for all inputs AND also individually for each input.
 4. The styling definitions shall apply only to inputs and not to other parts of the form (e.g. Submit button)
 5. I have decided to implement flushing mechanism into submission. There will be a configurable "threshold" parameter. When the user inputs are submitted, they are just stored to the persistence layer and only when the amount of stored items exceed the "threshold" they are all reported at once.
+6. I have decided to implement gradle task to be able to publish library to github packages
 
 # Quality strategy
 * everything must be covered by UnitTests - I have done at least 100% class coverage of the sdk module in this demo project, but it has to be done more extensively to achieve also 100% method coverage. I generally like to use MockK - not used here.
