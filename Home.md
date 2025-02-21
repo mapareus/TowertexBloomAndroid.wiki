@@ -41,3 +41,10 @@ Welcome to the TowertexBloomAndroid wiki!
 4. I have created BloomSdk to encapsulate all apis of the sdk, where each set of services is implemented by delegation, so the api is structured to parts.
 5. I have created BloomSdkBuilder to allow construction of the sdk while hiding all implementation details of the construction behind builder methods.
 6. I have created AndroidInstrumentation unit test to cover whole SDK functionality.
+## Sdk compose layer
+1. I have decided to create separate module to cover Android specific code, so the SDK remains platform agnostic. To achieve that completely I would have to carve out also Room and preferencesDataStore both of which requires Android context, however I have decided not to address this problem now.
+2. I have created composable function UserInputsScreen. It accepts composable Modifier and SDKConfiguration object from its caller. Originally I have built the composable function using MVVM but the view model needs to be instantiated by a proper viewModelStore which would require additional handling while it is in another module, thus I have decided to write the composable more low-level leaving the MVVM for future.
+## App layer
+1. I have created a Hello World app module
+2. I have added a FloatingActionButton.
+3. I have created BloomNavHost specifying that when a user clicks on the FloatingActionButton it should show screen defined by the sdkComposable module.
