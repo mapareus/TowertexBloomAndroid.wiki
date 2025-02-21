@@ -16,9 +16,39 @@ Welcome to the TowertexBloomAndroid wiki!
 4. The styling definitions shall apply only to inputs and not to other parts of the form (e.g. Submit button)
 5. I have decided to implement flushing mechanism into submission. There will be a configurable "threshold" parameter. When the user inputs are submitted, they are just stored to the persistence layer and only when the amount of stored items exceed the "threshold" they are all reported at once.
 
+# Quality strategy
+* everything must be covered by UnitTests - I have done at least 100% class coverage of the sdk module in this demo project, but it has to be done more extensively to achieve also 100% method coverage. I generally like to use MockK - not used here.
+* each layer and module must expect only interfaces of other layers' and modules' functionality not relying on any individual implementation of those. I was trying to follow such rule in this demo project with some exceptions, where the abstraction would require more time to implement.
+
 # Development steps with comments
 ## Network layer
 1. In SDK's "network" package I have created UIConfigurationForm which describes the expected response of a network when SDK asks for UI form. It uses internally UIConfigurationText which describes individual user input and UIConfigurationStyle which describes all possible styling information for an element. The style assigned on level of UIConfigurationForm should be used as a default one if the individual UserInput does not define its own. The model is intended to be platform agnostic as platform specifics should be handled in another module. Possible future extensions of the module should happen via extending UIConfigurationForm or UIConfigurationStyle.
+- The example of the payload we expect from backend:
+`{
+       "textInputs":[
+          {
+             "title":"Username",
+             "placeholder":"Enter your username",
+             "style":{
+                "fontSizeSP":14,
+                "fontColorHex":"#FFFFFF",
+                "backgroundColorHex":"#000000",
+                "backgroundImageUrl":"https://content.sportslogos.net/logos/6/5120/thumbs/512019262015.gif"
+             }
+          },
+          {
+             "title":"Password",
+             "placeholder":"Enter your password"
+          }
+       ],
+       "submitButtonLabel":"Submit2",
+       "style":{
+          "fontSizeSP":16,
+          "fontColorHex":"#000000",
+          "backgroundColorHex":"#FFFFFF",
+          "backgroundImageUrl":"https://content.sportslogos.net/logos/6/221/thumbs/hj3gmh82w9hffmeh3fjm5h874.gif"
+       }
+    }`
 2. I have created model for reporting user inputs as POST payload - UserInputPost
 3. I have created general model classes to handle network: BloomApiErrorResponse, BloomApiErrorType and BloomApiResult
 4. I have created mocked UIConfigurationForm instances and corresponding HttpEngine which does return the mocked data
